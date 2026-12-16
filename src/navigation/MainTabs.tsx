@@ -40,7 +40,13 @@ const NotificationsStackNav = createNativeStackNavigator<NotificationsStackParam
 
 function NotificationsStack() {
   return (
-    <NotificationsStackNav.Navigator screenOptions={{ headerTintColor: colors.primary }}>
+    <NotificationsStackNav.Navigator
+      screenOptions={{
+        headerTintColor: colors.primaryDark,
+        headerShadowVisible: false,
+        headerStyle: { backgroundColor: colors.surface },
+      }}
+    >
       <NotificationsStackNav.Screen name="NotificationsList" component={NotificationsScreen} options={{ headerShown: false }} />
       <NotificationsStackNav.Screen name="NotificationDetail" component={NotificationDetailScreen} options={{ title: 'Notification' }} />
     </NotificationsStackNav.Navigator>
@@ -49,7 +55,13 @@ function NotificationsStack() {
 
 function SettingsStack() {
   return (
-    <SettingsStackNav.Navigator screenOptions={{ headerTintColor: colors.primary }}>
+    <SettingsStackNav.Navigator
+      screenOptions={{
+        headerTintColor: colors.primaryDark,
+        headerShadowVisible: false,
+        headerStyle: { backgroundColor: colors.surface },
+      }}
+    >
       <SettingsStackNav.Screen name="SettingsHome" component={SettingsScreen} options={{ headerShown: false }} />
       <SettingsStackNav.Screen name="Profile" component={ProfileScreen} options={{ title: 'My Profile' }} />
       <SettingsStackNav.Screen
@@ -85,8 +97,16 @@ export default function MainTabs() {
     <Tab.Navigator
       screenOptions={({ route }) => ({
         headerShown: false,
-        tabBarActiveTintColor: colors.primary,
+        tabBarActiveTintColor: colors.primaryDark,
         tabBarInactiveTintColor: colors.textMuted,
+        tabBarStyle: {
+          backgroundColor: colors.surface,
+          borderTopColor: colors.border,
+          borderTopWidth: 1,
+          elevation: 0,
+          shadowOpacity: 0,
+        },
+        tabBarLabelStyle: { fontSize: 11, fontWeight: '500' },
         tabBarLabel: LABELS[route.name as keyof MainTabParamList],
         tabBarIcon: ({ color, size, focused }) => (
           <Ionicons

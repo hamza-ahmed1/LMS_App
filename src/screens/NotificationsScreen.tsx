@@ -6,7 +6,7 @@ import type { NotificationsStackParamList } from '@/navigation/MainTabs';
 import ScreenContainer from '@/components/ScreenContainer';
 import { EmptyView } from '@/components/StateViews';
 import { useNotificationsInbox } from '@/context/NotificationsContext';
-import { colors, radius, shadow, spacing, typography } from '@/theme/theme';
+import { colors, radius, spacing, typography } from '@/theme/theme';
 import { AppNotification } from '@/types';
 
 export function formatWhen(value: string): string {
@@ -160,7 +160,6 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     borderWidth: 1,
     borderColor: colors.border,
-    ...shadow.card,
   },
   cardUnread: {
     backgroundColor: colors.primaryLight,

@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, View, ViewStyle } from 'react-native';
-import { colors, radius, shadow, spacing } from '@/theme/theme';
+import { colors, radius, spacing } from '@/theme/theme';
 
 interface Props {
   children: React.ReactNode;
@@ -18,6 +18,5 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     borderWidth: 1,
     borderColor: colors.border,
-    ...shadow.card,
   },
 });
