@@ -27,6 +27,10 @@ export default function ChangePasswordScreen({ navigation }: Props) {
       setError('New passwords do not match.');
       return;
     }
+    if (newPassword.length < 8 || !/\d/.test(newPassword) || !/[A-Z]/.test(newPassword)) {
+      setError('Use at least 8 characters, including one number and one uppercase letter.');
+      return;
+    }
     setError(null);
     setLoading(true);
     try {

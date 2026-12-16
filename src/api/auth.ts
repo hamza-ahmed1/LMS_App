@@ -34,6 +34,7 @@ export async function changePassword(payload: ChangePasswordPayload): Promise<vo
   await apiClient.post('/api/auth/change-password', {
     CurrentPassword: payload.currentPassword,
     NewPasword: payload.newPassword,
+    ConfirmPassword: payload.newPassword,
   });
 }
 
