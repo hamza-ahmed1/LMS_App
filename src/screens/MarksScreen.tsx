@@ -1,8 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import ScreenContainer from '@/components/ScreenContainer';
-import Card from '@/components/Card';
 import { LoadingView, ErrorView, EmptyView } from '@/components/StateViews';
 import { useAuth } from '@/context/AuthContext';
 import { getExamResults } from '@/api/marks';
@@ -99,7 +97,7 @@ export default function MarksScreen() {
             {courses.map((course) => (
               <Chip
                 key={course.id}
-                label={course.code ? `${course.name} · ${course.code}` : course.name}
+                label={course.code || course.name}
                 count={course.count}
                 active={selectedCourse === course.id}
                 onPress={() => setSelectedCourse(course.id)}
@@ -145,43 +143,17 @@ function ResultCard({ result, showCourse }: { result: ExamResult; showCourse: bo
   const pct = published && total > 0 ? Math.round(((result.obtainMarks ?? 0) / total) * 100) : 0;
   const color = scoreColor(pct);
 
+  const scoreLabel = !result.isPublished ? 'Pending' : result.isAbsent ? 'Absent' : `${result.obtainMarks}/${total}`;
+
   return (
-    <Card style={styles.card}>
-      <View style={styles.rowBetween}>
-        <View style={styles.flex1}>
-          {showCourse ? <Text style={styles.course}>{exam.courseName}{exam.courseCode ? ` · ${exam.courseCode}` : ''}</Text> : null}
-          <Text style={styles.examTitle} numberOfLines={2}>
-            {exam.title}
-          </Text>
-          <Text style={styles.examMeta}>
-            {exam.examType ? `${exam.examType} · ` : ''}
-            {exam.examDate ? new Date(exam.examDate).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : ''}
-          </Text>
-        </View>
-
-        {!result.isPublished ? (
-          <View style={styles.pendingBadge}>
-            <Ionicons name="lock-closed-outline" size={14} color={colors.textMuted} />
-            <Text style={styles.pendingText}>Pending</Text>
-          </View>
-        ) : result.isAbsent ? (
-          <View style={[styles.scoreBadge, { backgroundColor: colors.danger + '20' }]}>
-            <Text style={[styles.scoreText, { color: colors.danger }]}>Absent</Text>
-          </View>
-        ) : (
-          <View style={[styles.scoreBadge, { backgroundColor: color + '20' }]}>
-            <Text style={[styles.scoreText, { color }]}>{`${result.obtainMarks}/${total}`}</Text>
-            <Text style={[styles.scorePct, { color }]}>{pct}%</Text>
-          </View>
-        )}
+    <View style={styles.resultRow}>
+      <View style={styles.flex1}>
+        {showCourse ? <Text style={styles.course}>{exam.courseCode || exam.courseName}</Text> : null}
+        <Text style={styles.examMeta}>{exam.examType || 'Exam'}</Text>
+        <Text style={styles.examTitle} numberOfLines={1}>{exam.title}</Text>
       </View>
-
-      {!result.isPublished ? (
-        <Text style={styles.unpublished}>Result not published yet. Your marks will appear here once your teacher publishes them.</Text>
-      ) : result.remarks ? (
-        <Text style={styles.remarks}>{result.remarks}</Text>
-      ) : null}
-    </Card>
+      <Text style={[styles.scoreText, { color: !result.isPublished ? colors.textMuted : result.isAbsent ? colors.danger : color }]}>{scoreLabel}</Text>
+    </View>
   );
 }
 
@@ -208,7 +180,7 @@ const styles = StyleSheet.create({
   chipCountActive: { backgroundColor: 'rgba(255,255,255,0.25)' },
   chipCountText: { ...typography.small, fontWeight: '700', color: colors.primary },
   chipCountTextActive: { color: colors.white },
-  card: { marginBottom: spacing.sm },
+  resultRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: colors.border },
   rowBetween: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
   flex1: { flex: 1, paddingRight: spacing.sm },
   course: { ...typography.small, color: colors.primary, fontWeight: '700', marginBottom: 2 },

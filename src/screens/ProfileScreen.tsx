@@ -1,11 +1,12 @@
 import React from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, View } from 'react-native';
 import ScreenContainer from '@/components/ScreenContainer';
 import Card from '@/components/Card';
 import SectionTitle from '@/components/SectionTitle';
 import InfoRow from '@/components/InfoRow';
 import { useAuth } from '@/context/AuthContext';
 import { spacing } from '@/theme/theme';
+import { API_BASE_URL } from '@/config';
 
 export default function ProfileScreen() {
   const { student, user } = useAuth();
@@ -13,6 +14,9 @@ export default function ProfileScreen() {
   return (
     <ScreenContainer>
       <ScrollView contentContainerStyle={styles.scroll}>
+        {student?.photoUrl ? (
+          <Image source={{ uri: student.photoUrl.startsWith('http') ? student.photoUrl : `${API_BASE_URL}${student.photoUrl}` }} style={styles.photo} />
+        ) : null}
         <SectionTitle title="Account" />
         <Card>
           <InfoRow label="Full Name" value={student?.fullName ?? user?.fullName} />
@@ -36,6 +40,7 @@ export default function ProfileScreen() {
           <InfoRow label="Gender" value={student?.gender} />
           <InfoRow label="CNIC" value={student?.cnic} />
           <InfoRow label="Phone" value={student?.phoneNumber} />
+          <InfoRow label="WhatsApp" value={student?.whatsAppNumber} />
           <InfoRow label="Father's Name" value={student?.fatherName} />
         </Card>
 
@@ -47,4 +52,5 @@ export default function ProfileScreen() {
 
 const styles = StyleSheet.create({
   scroll: { padding: spacing.lg },
+  photo: { width: 72, height: 72, borderRadius: 8, marginBottom: spacing.md, backgroundColor: '#EAF5EE' },
 });

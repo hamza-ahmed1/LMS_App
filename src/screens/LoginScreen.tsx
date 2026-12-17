@@ -26,7 +26,7 @@ export default function LoginScreen({ navigation }: Props) {
 
   const handleLogin = async () => {
     if (!email.trim() || !password) {
-      setError('Please enter your email and password.');
+      setError('Please enter your ID and password.');
       return;
     }
     setError(null);
@@ -34,7 +34,7 @@ export default function LoginScreen({ navigation }: Props) {
     try {
       await signIn(email.trim(), password);
     } catch (err) {
-      setError(getApiErrorMessage(err, 'Invalid email or password.'));
+      setError(getApiErrorMessage(err, 'Invalid ID or password.'));
     } finally {
       setLoading(false);
     }
@@ -50,15 +50,14 @@ export default function LoginScreen({ navigation }: Props) {
           accessibilityLabel="The Citizens Foundation"
         />
         <Text style={styles.welcome}>Welcome back</Text>
-        <Text style={styles.subtitle}>Sign in with your campus email.</Text>
+        <Text style={styles.subtitle}>Sign in with your student ID.</Text>
 
         <TextField
-          label="Email"
-          placeholder="you@student.tcf.org.pk"
+          label="Student ID"
+          placeholder="Your student code"
           value={email}
           onChangeText={setEmail}
-          keyboardType="email-address"
-          autoComplete="email"
+          autoComplete="username"
         />
         <TextField
           label="Password"

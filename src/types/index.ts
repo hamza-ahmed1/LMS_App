@@ -27,6 +27,8 @@ export interface StudentProfile {
   email: string;
   section?: string | null;
   phoneNumber?: string | null;
+  whatsAppNumber?: string | null;
+  photoUrl?: string | null;
   dateOfBirth?: string | null;
   enrollmentDate?: string | null;
   cnic?: string | null;

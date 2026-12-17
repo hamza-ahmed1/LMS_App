@@ -113,6 +113,19 @@ export default function AttendanceScreen() {
       >
         <Text style={styles.title}>Attendance</Text>
 
+        {courses.length > 0 ? (
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabs}>
+            <TouchableOpacity onPress={() => setSelectedCourseId(null)} style={[styles.tab, selectedCourseId === null && styles.tabActive]}>
+              <Text style={[styles.tabText, selectedCourseId === null && styles.tabTextActive]}>All</Text>
+            </TouchableOpacity>
+            {courses.map((course) => (
+              <TouchableOpacity key={course.teacherSectionCourseId} onPress={() => setSelectedCourseId(course.courseId)} style={[styles.tab, selectedCourseId === course.courseId && styles.tabActive]}>
+                <Text style={[styles.tabText, selectedCourseId === course.courseId && styles.tabTextActive]}>{course.courseCode || course.courseName}</Text>
+              </TouchableOpacity>
+            ))}
+          </ScrollView>
+        ) : null}
+
         {courses.length === 0 ? (
           <EmptyView icon="book-outline" message="No registered courses found." />
         ) : (
@@ -134,16 +147,21 @@ export default function AttendanceScreen() {
                 <Text style={styles.summaryLine}>
                   {summary.total} classes · {summary.total > 0 ? `${summary.rate}% attended` : 'no attendance yet'}
                 </Text>
+                <View style={styles.barTrack}>
+                  <View style={[styles.barFill, { width: `${Math.max(summary.rate, summary.total > 0 ? 2 : 0)}%`, backgroundColor: rateColor(summary.rate) }]} />
+                </View>
                 {shownRecords.length === 0 ? (
                   <EmptyView icon="calendar-outline" message="No attendance records yet for this subject." />
                 ) : (
                   <View style={styles.table}>
                     <View style={[styles.row, styles.headRow]}>
+                      <Text style={[styles.cell, styles.headText]}>Lecture</Text>
                       <Text style={[styles.cell, styles.dateCell, styles.headText]}>Date</Text>
-                      <Text style={[styles.cell, styles.statusCell, styles.headText]}>Status</Text>
+                      <Text style={[styles.cell, styles.statusCell, styles.headText]}>Presence</Text>
                     </View>
-                    {shownRecords.map((record) => (
+                    {shownRecords.map((record, index) => (
                       <View key={record.attendanceId} style={styles.row}>
+                        <Text style={styles.cell}>{index + 1}</Text>
                         <Text style={[styles.cell, styles.dateCell]}>{formatAttendanceDate(record.date)}</Text>
                         <Text
                           style={[styles.cell, styles.statusCell, styles.statusText, { color: STATUS_COLOR[record.status] }]}
@@ -216,6 +234,11 @@ export default function AttendanceScreen() {
 const styles = StyleSheet.create({
   scroll: { padding: spacing.sm + 4, paddingBottom: spacing.lg },
   title: { fontSize: 18, fontWeight: '700', color: colors.textPrimary, marginBottom: spacing.sm },
+  tabs: { gap: 8, paddingBottom: spacing.sm },
+  tab: { paddingHorizontal: 10, paddingVertical: 6, borderBottomWidth: 2, borderBottomColor: 'transparent' },
+  tabActive: { borderBottomColor: colors.primary },
+  tabText: { fontSize: 13, fontWeight: '600', color: colors.textMuted },
+  tabTextActive: { color: colors.primary },
   dropdown: {
     flexDirection: 'row',
     alignItems: 'center',
