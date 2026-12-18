@@ -53,20 +53,24 @@ apiClient.interceptors.response.use(
   }
 );
 
+function statusMessage(status?: number) {
+  if (status === 400) return 'The information could not be accepted.';
+  if (status === 401) return 'Invalid ID or password.';
+  if (status === 403) return 'You do not have permission to do that.';
+  if (status === 404) return 'That item was not found.';
+  if (status != null && status >= 500) return 'Something went wrong. Please try again.';
+  return null;
+}
+
 /** Turns an AxiosError into a short, user-friendly message. */
 export function getApiErrorMessage(error: unknown, fallback = 'Something went wrong. Please try again.'): string {
   if (axios.isAxiosError(error)) {
-    const data = error.response?.data as any;
-    if (typeof data === 'string' && data.trim().length > 0) return data;
-    if (data?.message) return data.message;
-    if (Array.isArray(data?.errors) && data.errors.length) {
-      return data.errors.map((e: any) => e.description ?? e.message ?? e).join('\n');
-    }
-    if (data?.errors && typeof data.errors === 'object') {
-      return Object.values(data.errors).flat().join('\n');
-    }
-    if (error.code === 'ECONNABORTED') return 'The request timed out. Check your connection and API address in src/config.ts.';
-    if (error.message === 'Network Error') return 'Could not reach the server. Check that the API base URL in src/config.ts is correct and reachable from this device.';
+    const data = error.response?.data as { message?: string; Message?: string } | string | undefined;
+    const own = typeof data === 'object' && data ? data.message ?? data.Message : undefined;
+    if (own && own.length < 160 && !own.includes('traceId')) return own;
+    if (error.code === 'ECONNABORTED') return 'The request timed out. Check your connection and try again.';
+    if (error.message === 'Network Error') return 'Could not reach the server.';
+    return statusMessage(error.response?.status) ?? fallback;
   }
   return fallback;
 }

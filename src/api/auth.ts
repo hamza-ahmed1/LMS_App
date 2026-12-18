@@ -11,7 +11,7 @@ export async function login(payload: LoginPayload): Promise<AuthResponse> {
   // since React Native can't rely on the httpOnly cookie browsers use.
   const { data } = await apiClient.post<AuthResponse>(
     '/api/auth/login',
-    { Identifier: payload.email, Password: payload.password },
+    { Identifier: payload.email.trim(), Email: payload.email.trim(), Password: payload.password },
     { headers: { 'X-Client-Type': 'mobile' } }
   );
   return data;
