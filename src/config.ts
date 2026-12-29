@@ -4,14 +4,14 @@ import Constants from 'expo-constants';
  * ============================================================
  *  EDIT THIS FILE TO POINT THE APP AT YOUR BACKEND
  * ============================================================
- * The app uses the deployed Azure API by default, in development and release builds.
+ * The app uses the deployed AWS API by default, in development and release builds.
  *
  * To test against the backend running on this PC instead, set USE_LOCAL_API to true.
  * The phone then calls the PC that serves the app through Expo (same Wi-Fi), on DEV_API_PORT.
  * "localhost" would not work on a phone: it means the phone itself, not your PC.
  * ============================================================
  */
-const DEPLOYED_API_BASE_URL = 'https://tcflmsapiv1-hmcfd9fgfxfafrcc.westus3-01.azurewebsites.net';
+const DEPLOYED_API_BASE_URL = 'https://d1sv3nr38515mj.cloudfront.net';
 
 const USE_LOCAL_API = false;
 
